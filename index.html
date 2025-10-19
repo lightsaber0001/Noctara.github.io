@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noctaraweb Gizli Siber Pazar</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Özel Font: Monospace (Terminal görünümü için) -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400,700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Ana font olarak Space Mono'yu ayarlayın */
+        .font-space-mono {
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Glitch efekti için özel CSS (Logo için korundu) */
+        .glitch-text {
+            text-shadow: 
+                0 0 10px #10b981, 
+                0 0 20px #10b981,
+                0 0 40px #059669; 
+            color: #d1fae5; 
+            position: relative;
+            user-select: none;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            mix-blend-mode: hard-light; 
+        }
+
+        .glitch-text::before {
+            text-shadow: -2px 0 0px #ef4444; 
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            text-shadow: 2px 0 0px #3b82f6; 
+            animation: glitch-anim-2 2s infinite linear alternate-reverse;
+        }
+
+        /* Glitch Animasyonları (Kısaltıldı) */
+        @keyframes glitch-anim-1 { 
+            0% { clip-path: inset(62% 0 25% 0); } 10% { clip-path: inset(55% 0 10% 0); } 20% { clip-path: inset(1% 0 81% 0); } 30% { clip-path: inset(36% 0 19% 0); } 40% { clip-path: inset(90% 0 1% 0); } 50% { clip-path: inset(21% 0 70% 0); } 60% { clip-path: inset(45% 0 2% 0); } 70% { clip-path: inset(8% 0 75% 0); } 80% { clip-path: inset(30% 0 60% 0); } 90% { clip-path: inset(5% 0 85% 0); } 100% { clip-path: inset(15% 0 5% 0); }
+        }
+        
+        @keyframes glitch-anim-2 { 
+            0% { clip-path: inset(80% 0 5% 0); } 10% { clip-path: inset(10% 0 85% 0); } 20% { clip-path: inset(60% 0 25% 0); } 30% { clip-path: inset(5% 0 70% 0); } 40% { clip-path: inset(30% 0 55% 0); } 50% { clip-path: inset(70% 0 10% 0); } 60% { clip-path: inset(25% 0 65% 0); } 70% { clip-path: inset(90% 0 5% 0); } 80% { clip-path: inset(15% 0 75% 0); } 90% { clip-path: inset(40% 0 15% 0); } 100% { clip-path: inset(65% 0 20% 0); }
+        }
+
+        /* Özel İkona CSS - Ağ/Siber Düğüm */
+        .icon-pulse {
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                opacity: 0.8;
+                transform: scale(1);
+                box-shadow: 0 0 10px #10b981, 0 0 20px #10b98144;
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+                box-shadow: 0 0 20px #10b981, 0 0 40px #10b98188;
+            }
+        }
+        
+        /* İmleç Yanıp Sönme Efekti */
+        .blinking-cursor {
+            font-weight: 700;
+            opacity: 1;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Ekran Geçiş Opaklıkları */
+        .fade-out {
+            opacity: 0 !important;
+        }
+
+        /* Key Input Stili */
+        #key-input {
+            background-color: #1f2937; /* Gray 800 */
+            color: #10b981; /* Emerald 500 */
+            border: 2px solid #059669; /* Emerald 600 */
+            padding: 10px;
+            font-size: 1.25rem;
+            text-align: center;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); /* Neon glow */
+            transition: box-shadow 0.3s ease;
+        }
+        #key-input:focus {
+            outline: none;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.8);
+        }
+        .key-button {
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .key-button:hover {
+            background-color: #059669; /* Emerald 600 */
+            transform: translateY(-1px);
+        }
+        .key-button:active {
+            background-color: #047857; /* Emerald 700 */
+            transform: translateY(0);
+        }
+        
+        /* Sepet Sayacı Stili */
+        #cart-count {
+            animation: pulse-ring 1s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+        }
+
+        /* Sepet Modalının arka plan karartıcısı */
+        #cart-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            transition: opacity 0.5s;
+        }
+        
+        /* CANLI DESTEK STİLLERİ */
+        #chat-window {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            background-color: #111827; /* Darker than body for contrast */
+            box-shadow: 0 0 20px rgba(5, 150, 105, 0.5);
+        }
+        .chat-message-bot {
+            background-color: #1f2937; /* Gray 800 */
+            border-left: 3px solid #10b981; /* Emerald 500 */
+            animation: fadeIn 0.5s ease-out;
+        }
+        .chat-message-user {
+            background-color: #374151; /* Gray 700 */
+            border-right: 3px solid #3b82f6; /* Blue 500 */
+        }
+        #chat-input {
+            border: none;
+            outline: none;
+            background-color: transparent;
+            color: #10b981;
+        }
+        #chat-input:focus {
+            box-shadow: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ==================================== */
+        /* YENİ SİBER PAKET KART STİLLERİ */
+        /* ==================================== */
+        
+        .product-card-modern {
+            /* Neon Glow ve Border */
+            background-color: #111827; /* Gray 900'dan biraz daha koyu */
+            border: 1px solid #059669; /* Emerald 600 */
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.1); /* Subtle initial glow */
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out, border-color 0.3s;
+        }
+
+        /* Hover Efekti: Kartı hafifçe kaldır ve neon parlamasını artır */
+        .product-card-modern:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5), 0 0 40px rgba(16, 185, 129, 0.2); 
+            border-color: #10b981; /* Emerald 500 */
+        }
+        
+        /* Yeni Sepete Ekle Butonu Stili (3D Basmalı Görünüm) */
+        .add-to-cart-btn {
+            transition: all 0.2s ease;
+            box-shadow: 0 4px #047857; /* Darker green shadow */
+            background-color: #10b981; /* Emerald 500 */
+            color: #111827;
+            font-weight: bold;
+        }
+        /* Hover: Gölgeyi azalt, hafifçe yukarı kaydır */
+        .add-to-cart-btn:hover {
+            box-shadow: 0 2px #047857;
+            transform: translateY(2px);
+        }
+        /* Active: Gölgeyi kaldır, tam basılma hissi ver */
+        .add-to-cart-btn:active {
+            box-shadow: 0 0 #047857;
+            transform: translateY(4px);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen p-4 font-space-mono text-white">
+
+    <!-- ============================================= -->
+    <!-- 1. SİBER TARAMA EKRANI (Başlangıçta Tam Ekran) -->
+    <!-- ============================================= -->
+    <div id="scan-screen" class="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center p-8 z-50 transition-opacity duration-1000 opacity-100">
+        <div class="w-full max-w-xl bg-gray-800 p-6 rounded-lg shadow-2xl border border-emerald-700 overflow-hidden">
+            <h2 class="text-xl text-emerald-400 font-bold mb-4 tracking-wider">NOCTARAWEB ERİŞİM LOGU</h2>
+            <div id="scan-log" class="text-sm text-gray-300 h-64 overflow-y-auto pr-2">
+                <!-- Tarama mesajları buraya gelecek -->
+                <p class="text-emerald-500 font-bold">>[Sistem]: Bağlantı kuruluyor...<span class="blinking-cursor">_</span></p>
+            </div>
+            <div id="ip-display-scan" class="mt-4 p-2 border-t border-emerald-900 text-xs text-gray-500">
+                <!-- IP bilgisi buraya gelecek -->
+                IP: N/A | Konum: N/A
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- 2. KEY GİRİŞ EKRANI (Tarama sonrası gösterilir) -->
+    <!-- ============================================= -->
+    <div id="key-screen" class="fixed inset-0 bg-gray-900 flex flex-col items-center justify-center p-8 z-40 transition-opacity duration-1000 opacity-0 hidden">
+        <div class="w-full max-w-sm bg-gray-800 p-8 rounded-xl shadow-2xl border border-blue-700 text-center">
+            <h3 class="text-2xl text-blue-400 font-bold mb-4 tracking-wider">YETKİLENDİRME GEREKLİ</h3>
+            <p id="key-message" class="text-sm text-gray-400 mb-6">
+                Erişime devam etmek için Yetkili Anahtar'ı girin.
+            </p>
+            <input 
+                type="password" 
+                id="key-input" 
+                placeholder="ANAHTAR" 
+                class="w-full rounded-md mb-6"
+                maxlength="20"
+            />
+            <button 
+                id="key-submit-button" 
+                class="key-button w-full bg-emerald-500 text-gray-900 font-bold py-3 rounded-md uppercase tracking-widest text-lg"
+            >
+                Giriş Yap
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- 3. ANA İÇERİK: GİZLİ PAZAR (Key sonrası) -->
+    <!-- ============================================= -->
+    <div id="main-content" class="min-h-screen opacity-0 transition-opacity duration-1000 ease-in w-full max-w-7xl mx-auto pt-16 pb-20 relative pointer-events-none">
+        
+        <!-- Header (Küçültülmüş Logo/Navigasyon) -->
+        <header class="fixed top-0 left-0 right-0 bg-gray-900/90 backdrop-blur-sm shadow-lg border-b border-emerald-800 z-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-3">
+                <!-- Sol: Logo -->
+                <a href="#main-content-start" class="glitch-text text-2xl font-bold tracking-widest text-emerald-300" data-text="NOCTARA">
+                    NOCTARA
+                </a>
+                
+                <!-- Orta: Navigasyon -->
+                <nav class="hidden sm:flex space-x-6 text-sm">
+                    <a href="#product-section" class="text-gray-400 hover:text-emerald-400 transition-colors">Siber Paketler</a>
+                    <a href="#contact-section" class="text-gray-400 hover:text-emerald-400 transition-colors">İletişim</a>
+                    <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors">Hesap Logları</a>
+                </nav>
+
+                <!-- Sağ: Bakiye ve Sepet -->
+                <div class="flex items-center space-x-4">
+                    <!-- Bakiye ($) Gösterimi -->
+                    <div id="balance-display" class="text-sm text-emerald-400 font-bold tracking-wider p-1 px-3 border border-emerald-700 rounded-md bg-gray-800/50 hidden sm:block">
+                        Bakiye: <span id="current-balance">1000</span> $
+                    </div>
+                    <!-- Sepet Butonu (Şimdi daha uyumlu) -->
+                    <button id="cart-button" class="text-sm text-gray-900 bg-emerald-600 hover:bg-emerald-700 px-3 py-1 rounded-md font-bold tracking-wider relative transition-colors">
+                        <!-- Sepet Simgesi (Kullanıcıya sepeti çağrıştıracak bir şey) -->
+                        <svg class="w-5 h-5 inline-block -mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> 
+                        <span id="cart-count" class="absolute -top-2 -right-2 w-5 h-5 flex items-center justify-center text-xs rounded-full bg-yellow-400 text-gray-900 font-extrabold">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <a id="main-content-start"></a> <!-- Sayfa Başı Çapası -->
+
+        <!-- Ana Başlık -->
+        <div class="mt-8 mb-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-emerald-300 tracking-wider">
+                GİZLİ SİBER PAZAR
+            </h1>
+            <p class="text-gray-500 mt-2 text-lg">
+                Gizlenmiş protokoller, güvenilir transferler.
+            </p>
+        </div>
+        
+        <!-- Ürünler Alanı (E-ticaret Görünümü) -->
+        <a id="product-section"></a> <!-- Ürünler Çapası -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-emerald-500 mb-6 border-b border-emerald-700 pb-2">SIBER PAKETLER</h2>
+            <div id="product-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 sm:px-6 lg:px-8">
+                <!-- Ürünler buraya JavaScript ile yüklenecek -->
+            </div>
+        </div>
+
+
+        <!-- İLETİŞİM ALANI -->
+        <a id="contact-section"></a> <!-- İletişim Çapası -->
+        <div class="mb-16 p-4">
+            <h2 class="text-3xl font-bold text-emerald-500 mb-6 border-b border-emerald-700 pb-2">SİBER İLETİŞİM PROTOKOLÜ</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- İletişim Formu -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-blue-700 shadow-xl">
+                    <h3 class="text-xl text-blue-400 font-bold mb-4">GİZLİ İLETİ GÖNDER</h3>
+                    <form id="contact-form">
+                        <div class="mb-4">
+                            <label for="subject" class="block text-sm font-medium text-gray-400 mb-1">Konu Protokolü</label>
+                            <input type="text" id="subject" class="w-full p-2 rounded-md bg-gray-900 border border-blue-800 text-emerald-400 focus:ring-blue-500 focus:border-blue-500" placeholder="Veri Transfer Hatası">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-sm font-medium text-gray-400 mb-1">Şifreli Mesaj</label>
+                            <textarea id="message" rows="4" class="w-full p-2 rounded-md bg-gray-900 border border-blue-800 text-emerald-400 focus:ring-blue-500 focus:border-blue-500" placeholder="Detaylı Hata Kodu / Destek Talebi"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white font-bold py-2 rounded-md hover:bg-blue-700 transition-colors">
+                            PROTOKOLÜ GÖNDER
+                        </button>
+                    </form>
+                </div>
+
+                <!-- İletişim Bilgileri (Tor ve Email) -->
+                <div class="bg-gray-800 p-6 rounded-xl border border-emerald-700 shadow-xl">
+                    <h3 class="text-xl text-emerald-400 font-bold mb-4">GÜVENLİ ERİŞİM BİLGİLERİ</h3>
+                    <div class="space-y-4 text-gray-400 text-sm">
+                        <p>
+                            <span class="text-emerald-500 font-bold">Tor Adresi (Öncelikli):</span><br>
+                            <code class="block bg-gray-900 p-1 mt-1 rounded text-red-400 break-all">noctara.onion/contact-v2</code>
+                        </p>
+                        <p>
+                            <span class="text-emerald-500 font-bold">Acil Durum Maili (Şifreli):</span><br>
+                            <code class="block bg-gray-900 p-1 mt-1 rounded text-yellow-400 break-all">crypto.admin@proton.me</code>
+                        </p>
+                        <p class="text-xs pt-2 border-t border-gray-700">
+                            * Tüm iletişimleriniz, 4096-bit AES şifreleme anahtarı ile korunmaktadır. Yanıt süresi 24-72 saat arasında değişebilir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <!-- Footer -->
+        <footer class="mt-20 p-6 text-center text-gray-600 border-t border-emerald-900">
+            <p class="text-sm tracking-wider">
+                © 2025 NOCTARAWEB Protokol. Tüm Hakları Gizlidir.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- 6. SEPET MODALI/SIDEBAR -->
+    <!-- ============================================= -->
+    
+    <!-- Sepet Modalını açarken arka planı karartmak için overlay -->
+    <div id="cart-overlay" class="fixed inset-0 hidden opacity-0 z-30 transition-opacity duration-500"></div>
+
+    <div id="cart-modal" class="fixed top-0 right-0 h-full w-full md:w-96 bg-gray-900 border-l-4 border-emerald-700 shadow-2xl z-40 transform translate-x-full transition-transform duration-500 ease-in-out p-6 flex flex-col">
+        <div class="flex-shrink-0 flex justify-between items-center border-b pb-3 mb-6 border-emerald-700">
+            <h3 class="text-2xl text-emerald-300 font-bold tracking-wider">SEPET ($<span id="cart-total-display">0</span>)</h3>
+            <button id="close-cart-button" class="text-gray-400 hover:text-red-500 text-3xl leading-none font-extrabold transition-colors">&times;</button>
+        </div>
+        
+        <!-- Sepet Öğeleri Scrollable Alan -->
+        <div id="cart-items-container" class="flex-grow space-y-4 overflow-y-auto pb-4">
+            <p class="text-gray-500 text-center mt-10">Sepetinizde gizlenecek bir şey yok.</p>
+        </div>
+
+        <!-- Alt Kısım: Toplam ve Satın Al Butonu -->
+        <div class="flex-shrink-0 mt-6 pt-4 border-t border-emerald-700">
+            <div class="flex justify-between items-center text-xl font-bold text-emerald-300 mb-4">
+                <span>Toplam Tutar:</span>
+                <span>$<span id="cart-final-total">0</span></span>
+            </div>
+            <button id="checkout-button" class="w-full bg-red-600 text-white font-bold py-3 rounded-md uppercase tracking-widest hover:bg-red-700 transition-colors shadow-lg">
+                SATIN AL ve Protokolü Başlat
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ============================================= -->
+    <!-- 7. CANLI DESTEK SİBER CHAT (Sağ Alt Fixed) -->
+    <!-- ============================================= -->
+
+    <!-- Açma Butonu -->
+    <button id="chat-toggle-button" class="fixed bottom-4 left-4 z-50 p-4 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition-colors icon-pulse" style="animation: pulse-glow 2s infinite ease-in-out;">
+        <!-- Chat Simgesi SVG -->
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.669A9.76 9.76 0 0112 4c4.97 0 9 3.582 9 8z"></path></svg>
+    </button>
+
+    <!-- Chat Penceresi -->
+    <div id="chat-window" class="fixed bottom-20 left-4 w-full max-w-sm h-96 rounded-lg border-2 border-emerald-500 overflow-hidden transform translate-y-full opacity-0 z-50">
+        <!-- Chat Başlığı -->
+        <div class="bg-emerald-700 p-3 flex justify-between items-center">
+            <span class="text-lg font-bold text-white tracking-widest">Siber Destek (OP)</span>
+            <button id="close-chat-button" class="text-white hover:text-red-400 text-xl font-bold">&times;</button>
+        </div>
+        
+        <!-- Mesaj Alanı -->
+        <div id="chat-messages" class="h-64 p-3 space-y-3 overflow-y-auto text-sm">
+            <!-- Botun ilk mesajı -->
+            <div class="chat-message-bot p-2 rounded-lg max-w-xs text-white">
+                <span class="text-emerald-400 font-bold">Sistem:</span> Bağlantı kuruldu. Nasıl bir protokol desteğine ihtiyacınız var?
+            </div>
+        </div>
+        
+        <!-- Giriş Alanı -->
+        <div class="p-3 border-t border-emerald-500 flex">
+            <input 
+                type="text" 
+                id="chat-input" 
+                class="flex-grow p-1 text-sm placeholder-gray-500" 
+                placeholder="Mesajınızı girin..."
+                autocomplete="off"
+            >
+            <button id="send-chat-button" class="ml-2 px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">
+                GÖNDER
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ====================================================== -->
+    <!-- 4. KÜÇÜLTÜLMÜŞ IP KONTROL ALANI (SAĞ ALT KÖŞEYE SABİT) -->
+    <!-- ====================================================== -->
+    <div id="ip-info-fixed" class="fixed bottom-4 right-4 z-50 opacity-0 transition-opacity duration-1000 ease-in pointer-events-none">
+        <div class="p-2 bg-gray-800 rounded-lg shadow-2xl border border-emerald-700 w-48 text-xs font-space-mono">
+            <p id="ip-status" class="text-emerald-400">
+                // Veri Yükleniyor...
+            </p>
+        </div>
+    </div>
+    
+    <!-- ============================================= -->
+    <!-- 5. MESAJ KUTUSU (Modal/Custom Alert Yerine) -->
+    <!-- ============================================= -->
+    <div id="message-box" class="fixed top-4 left-1/2 transform -translate-x-1/2 p-4 rounded-lg shadow-xl opacity-0 transition-opacity duration-300 z-[100] pointer-events-none min-w-80" style="background-color: #1f2937; border: 1px solid #059669;">
+        <p id="message-text" class="text-sm font-bold text-white"></p>
+    </div>
+
+
+    <script>
+        // JavaScript for IP Geolocation, Scan Sequence, Key Validation, and E-commerce Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const scanLog = document.getElementById('scan-log');
+            const scanScreen = document.getElementById('scan-screen');
+            const keyScreen = document.getElementById('key-screen');
+            const mainContent = document.getElementById('main-content');
+            const ipStatusFixed = document.getElementById('ip-info-fixed');
+            const ipStatusElement = document.getElementById('ip-status');
+            const keyInput = document.getElementById('key-input');
+            const keySubmitButton = document.getElementById('key-submit-button');
+            const keyMessage = document.getElementById('key-message');
+            
+            // E-ticaret Elementleri
+            const productListElement = document.getElementById('product-list');
+            const balanceDisplayElement = document.getElementById('current-balance');
+            const cartCountElement = document.getElementById('cart-count');
+            const messageBox = document.getElementById('message-box');
+            const messageText = document.getElementById('message-text');
+
+            // Sepet Modal Elementleri
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartButton = document.getElementById('close-cart-button');
+            const cartButton = document.getElementById('cart-button');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartFinalTotal = document.getElementById('cart-final-total');
+            const cartTotalDisplay = document.getElementById('cart-total-display');
+            const checkoutButton = document.getElementById('checkout-button');
+            const cartOverlay = document.getElementById('cart-overlay');
+            
+            // Canlı Destek Elementleri
+            const chatToggleButton = document.getElementById('chat-toggle-button');
+            const chatWindow = document.getElementById('chat-window');
+            const closeChatButton = document.getElementById('close-chat-button');
+            const chatMessages = document.getElementById('chat-messages');
+            const chatInput = document.getElementById('chat-input');
+            const sendChatButton = document.getElementById('send-chat-button');
+            const contactForm = document.getElementById('contact-form');
+
+
+            // --- AYARLAR ---
+            // YENİ: Tüm geçerli erişim anahtarlarını içeren dizi.
+            const VALID_KEYS = [
+                "NOCTARA2025", 
+                "NOCTARA-ACCESS-5382",
+                "NOCTARA-ACCESS-1904",
+                "NOCTARA-ACCESS-8735",
+                "NOCTARA-ACCESS-2216",
+                "NOCTARA-ACCESS-6197",
+                "NOCTARA-ACCESS-3548",
+                "NOCTARA-ACCESS-9870",
+                "NOCTARA-ACCESS-0451",
+                "NOCTARA-ACCESS-7623",
+                "NOCTARA-ACCESS-4189",
+                "NOCTARA-ACCESS-1032",
+                "NOCTARA-ACCESS-8564",
+                "NOCTARA-ACCESS-2915",
+                "NOCTARA-ACCESS-6306",
+                "NOCTARA-ACCESS-3757",
+                "NOCTARA-ACCESS-9288",
+                "NOCTARA-ACCESS-0649",
+                "NOCTARA-ACCESS-7101",
+                "NOCTARA-ACCESS-4523",
+                "NOCTARA-ACCESS-1895",
+                "NOCTARA-ACCESS-8456",
+                "NOCTARA-ACCESS-2007",
+                "NOCTARA-ACCESS-6738",
+                "NOCTARA-ACCESS-3190",
+                "NOCTARA-ACCESS-9541",
+                "NOCTARA-ACCESS-0082",
+                "NOCTARA-ACCESS-7814",
+                "NOCTARA-ACCESS-4275",
+                "NOCTARA-ACCESS-1636",
+                "NOCTARA-ACCESS-8958",
+                "NOCTARA-ACCESS-2349",
+                "NOCTARA-ACCESS-6870",
+                "NOCTARA-ACCESS-3401",
+                "NOCTARA-ACCESS-9012",
+                "NOCTARA-ACCESS-0763",
+                "NOCTARA-ACCESS-7294",
+                "NOCTARA-ACCESS-4615",
+                "NOCTARA-ACCESS-1177",
+                "NOCTARA-ACCESS-8308",
+                "NOCTARA-ACCESS-2799",
+                "NOCTARA-ACCESS-6540",
+                "NOCTARA-ACCESS-3981",
+                "NOCTARA-ACCESS-9323",
+                "NOCTARA-ACCESS-0854",
+                "NOCTARA-ACCESS-7416",
+                "NOCTARA-ACCESS-4097",
+                "NOCTARA-ACCESS-1528",
+                "NOCTARA-ACCESS-8270",
+                "NOCTARA-ACCESS-2601",
+                "NOCTARA-ACCESS-6032"
+            ];
+            
+            const apiUrl = 'https://ipapi.co/json/';
+            let ipData = null; 
+            
+            // --- E-TİCARET STATE ---
+            let balance = 1000; // Başlangıç kredisi (Dolar olarak düşünülecek)
+            let cartItems = []; // Sepetteki ürünler
+            let isChatOpen = false;
+
+            // GÜNCELLENMİŞ SİBER PAKETLER
+            const products = [
+                { id: 1, name: "SPECTRE V3 VPN Protokolü", icon: "🌐", price: 120, description: "Kalıcı anonimlik için çok katmanlı, askeri düzeyde şifreli tünelleme." },
+                { id: 2, name: "QUANTUM Veri Çözücü", icon: "🔑", price: 450, description: "Kırılmaz şifreleme anahtarlarını saniyeler içinde analiz eden yapay zeka destekli araç." },
+                { id: 3, name: "BLACK ICE Savunma Kalkanı", icon: "🚨", price: 800, description: "Sistemini otonom olarak koruyan ve saldırganın izini silen proaktif savunma sistemi." },
+                { id: 4, name: "ZERO-DAY İstismar Paketi", icon: "🔥", price: 250, description: "Yeni keşfedilmiş kritik açıkları hedef alan, gizli siber operasyonlar için exploitler." },
+                { id: 5, name: "OMEGA Kimlik Jeneratörü", icon: "👤", price: 180, description: "Geriye dönük izleme imkanı olmayan, taze ve doğrulanmış dijital kimlikler üretir." },
+                { id: 6, name: "PHOENIX Log Silici", icon: "♻️", price: 150, description: "Tüm sistem, ağ ve transfer loglarını periyodik olarak temizleyen zamanlayıcı protokol." },
+            ];
+            // ----------------
+
+            // Custom Alert/Message Box gösterimi
+            const showMessage = (text, isError = false) => {
+                messageText.textContent = text;
+                messageBox.classList.remove('opacity-0', 'pointer-events-none');
+                
+                if (isError) {
+                    messageBox.style.borderColor = '#ef4444'; // Red-500
+                } else {
+                    messageBox.style.borderColor = '#059669'; // Emerald-600
+                }
+                
+                setTimeout(() => {
+                    messageBox.classList.add('opacity-0', 'pointer-events-none');
+                }, 3000);
+            };
+
+            // Bakiye ve Sepet Sayacını Güncelleme
+            const updateUI = () => {
+                balanceDisplayElement.textContent = balance.toLocaleString('tr-TR');
+                cartCountElement.textContent = cartItems.length;
+            };
+
+            // --- Sepet Fonksiyonları ---
+
+            const toggleCart = (show) => {
+                // Eğer canlı destek açıksa, sepeti açmadan önce onu kapat
+                if (isChatOpen && show) {
+                    toggleChat(false);
+                }
+
+                if (show) {
+                    cartModal.classList.remove('translate-x-full');
+                    cartOverlay.classList.remove('hidden', 'opacity-0');
+                    cartOverlay.classList.add('opacity-100');
+                    renderCart();
+                } else {
+                    cartModal.classList.add('translate-x-full');
+                    cartOverlay.classList.remove('opacity-100');
+                    setTimeout(() => {
+                        cartOverlay.classList.add('hidden');
+                    }, 500); // CSS geçiş süresi kadar bekle
+                }
+            };
+
+            const removeFromCart = (index) => {
+                const item = cartItems[index];
+                
+                // Bakiyeyi geri yükle
+                balance += item.price; 
+                
+                // Sepetten kaldır
+                cartItems.splice(index, 1);
+                
+                updateUI();
+                renderCart(); // Sepeti yeniden çiz
+                showMessage(`${item.name} sepetten kaldırıldı. Bakiye Geri Yüklendi.`);
+            };
+
+            const renderCart = () => {
+                cartItemsContainer.innerHTML = '';
+                
+                if (cartItems.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center mt-10">Sepetinizde gizlenecek bir şey yok.</p>';
+                    cartTotalDisplay.textContent = '0';
+                    cartFinalTotal.textContent = '0';
+                    checkoutButton.disabled = true;
+                    checkoutButton.classList.add('opacity-50', 'cursor-not-allowed');
+                    return;
+                }
+
+                checkoutButton.disabled = false;
+                checkoutButton.classList.remove('opacity-50', 'cursor-not-allowed');
+
+                let total = 0;
+                
+                // Sepet içeriği ters sırada gösteriliyor (en son eklenen en üstte)
+                cartItems.slice().reverse().forEach((item, originalIndex) => {
+                    const index = cartItems.findIndex(cartItem => cartItem.id === item.id);
+                    if (index === -1) return; 
+
+                    total += item.price;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'flex justify-between items-center p-3 border border-gray-700 rounded-md bg-gray-800 hover:border-red-500 transition-colors';
+                    itemDiv.innerHTML = `
+                        <div class="flex-grow min-w-0 pr-2">
+                            <p class="font-bold text-emerald-400 truncate">${item.icon} ${item.name}</p>
+                            <p class="text-gray-500 text-sm italic">$${item.price.toLocaleString('tr-TR')}</p>
+                        </div>
+                        <div class="flex items-center space-x-3 ml-4">
+                            <button data-id="${item.id}" data-index="${index}" class="remove-from-cart-btn text-red-500 hover:text-red-300 transition-colors p-1 rounded font-extrabold text-xl leading-none">
+                                &times;
+                            </button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemDiv);
+                });
+                
+                cartTotalDisplay.textContent = total.toLocaleString('tr-TR');
+                cartFinalTotal.textContent = total.toLocaleString('tr-TR');
+                
+                // Sepetten Kaldırma İşlevi
+                cartItemsContainer.querySelectorAll('.remove-from-cart-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const index = parseInt(e.target.dataset.index);
+                        removeFromCart(index);
+                    });
+                });
+            };
+
+            const handleCheckout = () => {
+                if (cartItems.length === 0) {
+                    showMessage("Sepetinizde ürün yok. İşlem Başarısız.", true);
+                    return;
+                }
+                
+                const totalItems = cartItems.length;
+                
+                // Sepeti boşalt
+                cartItems = []; 
+                updateUI();
+                toggleCart(false); // Sepeti kapat
+                showMessage(`${totalItems} adet siber protokol başarıyla satın alındı. İndirme Protokolleri Başlatılıyor...`, false);
+            };
+
+            // Ürünleri Sepete Ekleme
+            const addToCart = (productId) => {
+                const product = products.find(p => p.id === productId);
+                if (!product) {
+                    showMessage("HATA: Ürün Kodu Geçersiz.", true);
+                    return;
+                }
+
+                if (balance < product.price) {
+                     showMessage(`Yetersiz Bakiye! Bu ürün için $${(product.price - balance).toLocaleString('tr-TR')} daha gerekli.`, true);
+                     return;
+                }
+
+                // Ürünü sepete ekle
+                cartItems.push(product);
+                balance -= product.price; 
+                
+                updateUI();
+                showMessage(`${product.name} sepete eklendi. Kalan Bakiye: $${balance.toLocaleString('tr-TR')}.`);
+            };
+
+
+            // GÜNCELLENMİŞ ÜRÜN KARTLARINI OLUŞTURMA FONKSİYONU
+            const renderProducts = () => {
+                productListElement.innerHTML = ''; // Temizle
+                products.forEach(product => {
+                    const card = document.createElement('div');
+                    // Yeni Sınıfı Ekle
+                    card.className = 'product-card-modern p-6 rounded-xl relative overflow-hidden cursor-pointer group'; 
+                    card.innerHTML = `
+                        <!-- Neon Glow Overlay (on hover) -->
+                        <div class="absolute inset-0 bg-emerald-500/0 transition-all duration-500 opacity-0 group-hover:opacity-10 group-hover:bg-emerald-500/20"></div>
+                        
+                        <div class="relative z-10">
+                            <!-- Icon and Price Tag -->
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-5xl">${product.icon}</span>
+                                <span class="bg-red-700/50 text-red-300 px-3 py-1 text-xs font-bold rounded-full border border-red-600">
+                                    ${product.price} $
+                                </span>
+                            </div>
+                            
+                            <!-- Name -->
+                            <h2 class="text-2xl font-bold text-emerald-300 mb-2 tracking-wide">${product.name}</h2>
+                            
+                            <!-- Description -->
+                            <p class="text-gray-400 text-sm mb-6 h-12">${product.description}</p>
+                            
+                            <!-- Buy Button (Uses custom CSS for 3D effect) -->
+                            <button data-id="${product.id}" class="add-to-cart-btn w-full text-gray-900 py-3 rounded-md uppercase tracking-widest text-sm">
+                                PROTOKOLÜ YÜKLE
+                            </button>
+                        </div>
+                    `;
+                    productListElement.appendChild(card);
+                });
+
+                // Dinamik olarak oluşturulan butonlara event listener ekle
+                productListElement.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productId = parseInt(e.target.dataset.id);
+                        addToCart(productId);
+                    });
+                });
+            };
+            
+            // Terminal loguna yeni bir mesaj ekler (Önceki işlev)
+            const logMessage = (text, type = 'info') => {
+                const p = document.createElement('p');
+                let colorClass = 'text-gray-300';
+                let prefix = `>[${type.toUpperCase()}]`;
+
+                if (type === 'success') {
+                    colorClass = 'text-green-400 font-bold';
+                    prefix = `[OK]`;
+                } else if (type === 'warning') {
+                    colorClass = 'text-yellow-400';
+                    prefix = `[Uyar!]`;
+                } else if (type === 'error') {
+                    colorClass = 'text-red-500 font-bold';
+                    prefix = `[HATA!]`;
+                } else if (type === 'ip') {
+                     colorClass = 'text-blue-400';
+                     prefix = `[VERI]`;
+                }
+
+                p.innerHTML = `<span class="${colorClass}">${prefix}: ${text}</span>`;
+                scanLog.appendChild(p);
+                scanLog.scrollTop = scanLog.scrollHeight;
+            };
+
+            // Üstel Geri Çekilme (Exponential Backoff) ile tekrar deneme yapan fetch fonksiyonu.
+            const fetchWithRetry = async (url, options, maxRetries = 3, delay = 1000) => {
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (!response.ok) throw new Error(`HTTP Durumu: ${response.status}`);
+                        return await response.json();
+                    } catch (error) {
+                        console.error(`Fetch denemesi ${i + 1} başarısız oldu:`, error);
+                        if (i === maxRetries - 1) throw error; 
+                        await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                    }
+                }
+            };
+
+            const fetchIPData = () => {
+                return fetchWithRetry(apiUrl, {})
+                    .then(data => {
+                        if (data && data.ip) {
+                            ipData = data;
+                            return true;
+                        }
+                        return false;
+                    })
+                    .catch(error => {
+                        console.error("IP Kontrol Hatası:", error);
+                        return false;
+                    });
+            };
+
+            // Ana İçeriği yükler ve Key ekranını kaldırır
+            const loadMainContent = (ip, country) => {
+                // Main Content ve IP kutusunu aktif et
+                mainContent.classList.remove('pointer-events-none');
+                ipStatusFixed.classList.remove('pointer-events-none');
+                
+                // IP durumunu sağ alt köşedeki kutuya güncelle
+                const statusColor = country.includes('Anonim') ? 'text-yellow-400' : 'text-emerald-400';
+                ipStatusElement.innerHTML = `
+                    <div class="font-bold">Bağlantı Durumu: <span class="${statusColor}">ONAYLANDI</span></div>
+                    <div class="mt-1 text-gray-400">IP: <span class="text-gray-200">${ip}</span></div>
+                    <div class="text-gray-400">Konum: <span class="text-gray-200">${country}</span></div>
+                `;
+                
+                // Key ekranını şeffaflaştır ve gizle
+                keyScreen.classList.add('fade-out');
+                setTimeout(() => {
+                    keyScreen.style.display = 'none';
+                    // Ana içeriği ve sabit IP kutusunu göster
+                    mainContent.classList.remove('opacity-0');
+                    ipStatusFixed.classList.remove('opacity-0');
+                    
+                    // E-ticaret öğelerini render et ve UI'ı güncelle
+                    renderProducts();
+                    updateUI();
+                }, 1000);
+            };
+
+
+            // Key Doğrulama Fonksiyonu
+            const validateKey = () => {
+                const enteredKey = keyInput.value.trim().toUpperCase();
+                
+                // Kontrol: Girilen anahtar geçerli anahtarlar dizisinde mi?
+                if (VALID_KEYS.includes(enteredKey)) {
+                    keyMessage.textContent = "ANAHTAR ONAYLANDI. Gizli Pazara Yönlendiriliyor...";
+                    keyMessage.classList.remove('text-red-400');
+                    keyMessage.classList.add('text-green-400', 'font-bold');
+
+                    // Giriş başarılı olduktan sonra ana içeriğe geçiş
+                    const ip = ipData ? ipData.ip : "XXX.XXX.XXX.XXX";
+                    const country = ipData ? ipData.country_name : "Anonim Ağ (TOR)";
+                    
+                    setTimeout(() => {
+                        loadMainContent(ip, country);
+                    }, 1500);
+                } else {
+                    // Hata mesajı göster
+                    keyInput.value = ''; // Girişi temizle
+                    keyMessage.textContent = "YETKİLENDİRME BAŞARISIZ. Anahtarı Kontrol Edin.";
+                    keyMessage.classList.remove('text-gray-400', 'text-green-400');
+                    keyMessage.classList.add('text-red-400', 'font-bold');
+                    keyInput.focus();
+                }
+            };
+
+            // Key ekranını gösterir
+            const initiateKeyScreen = () => {
+                keyScreen.classList.remove('hidden');
+                setTimeout(() => {
+                    keyScreen.classList.remove('opacity-0');
+                    keyInput.focus();
+                }, 100);
+
+                keySubmitButton.addEventListener('click', validateKey);
+                keyInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        validateKey();
+                    }
+                });
+            };
+            
+            // Tarama sekansını başlatır
+            const startScanSequence = async () => {
+                const messages = [
+                    { msg: "Siber Protokoller Başlatılıyor...", delay: 800, type: 'info' },
+                    { msg: "Anonim Proxy Zinciri Kontrol Ediliyor...", delay: 1200, type: 'info' },
+                    { msg: "Sistem Kaynakları Taranıyor...", delay: 900, type: 'info' },
+                    { msg: "Kullanıcı Erişim Noktası Konumlandırılıyor...", delay: 1500, type: 'info' },
+                    { msg: "IP Verisi API'dan Alınıyor...", delay: 1000, type: 'info' },
+                ];
+
+                const ipPromise = fetchIPData();
+                let cursor = document.querySelector('.blinking-cursor');
+
+                for (let i = 0; i < messages.length; i++) {
+                    await new Promise(resolve => setTimeout(resolve, messages[i].delay));
+                    if (i === 0) {
+                        scanLog.innerHTML = '';
+                    }
+                    logMessage(messages[i].msg, messages[i].type);
+                }
+
+                const ipFetchSuccess = await ipPromise;
+
+                if (cursor) cursor.remove();
+
+                if (ipFetchSuccess) {
+                    const country = ipData.country_name || "Bilinmiyor";
+                    const ip = ipData.ip || "0.0.0.0";
+                    const city = ipData.city || "";
+                    
+                    logMessage(`IP Adresi: ${ip}`, 'ip');
+                    logMessage(`Algılanan Konum: ${country}${city ? ` (${city})` : ''}`, 'ip');
+
+                    const restrictedCountries = ['China', 'Russia', 'Iran', 'North Korea'];
+                    if (restrictedCountries.some(rc => country.includes(rc))) {
+                        logMessage("UYARI: Kısıtlı Bölge Algılandı. Erişim Kontrol Ediliyor...", 'warning');
+                    }
+
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    logMessage("Erişim Protokolleri Onaylandı. Yetkilendirme Ekranına Geçiliyor...", 'success');
+                    
+                    ipData.country_name = country;
+                    ipData.ip = ip;
+
+                } else {
+                    // Anonim bağlantı olarak kabul et
+                    logMessage("IP Verisi API'dan Alınamadı. ANONİM BAĞLANTI (VPN/TOR) TESPİT EDİLDİ.", 'success');
+                    
+                    const country = "Anonim Ağ (TOR)";
+                    const ip = "XXX.XXX.XXX.XXX";
+
+                    ipData = { country_name: country, ip: ip };
+
+                    await new Promise(resolve => setTimeout(resolve, 1000));
+                    logMessage("Anonim Protokoller Uygulanıyor. Yetkilendirme Ekranına Geçiliyor...", 'success');
+                }
+
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Tarama bittikten sonra KEY GİRİŞ EKRANINA geç
+                scanScreen.classList.add('fade-out'); 
+
+                setTimeout(() => {
+                    scanScreen.style.display = 'none';
+                    initiateKeyScreen(); // Key giriş ekranını göster
+                }, 1000);
+            };
+
+            // --- Canlı Destek Fonksiyonları ---
+
+            const toggleChat = (show) => {
+                // Eğer sepet açıksa, canlı desteği açmadan önce onu kapat
+                if (cartModal.classList.contains('opacity-100') && show) {
+                    toggleCart(false);
+                }
+
+                if (show) {
+                    chatWindow.classList.remove('translate-y-full', 'opacity-0');
+                    isChatOpen = true;
+                    // Mesaj kutusunu en alta kaydır
+                    setTimeout(() => {
+                        chatMessages.scrollTop = chatMessages.scrollHeight;
+                        chatInput.focus();
+                    }, 300);
+                } else {
+                    chatWindow.classList.add('translate-y-full', 'opacity-0');
+                    isChatOpen = false;
+                }
+            };
+            
+            const addMessage = (text, sender) => {
+                const msgDiv = document.createElement('div');
+                
+                if (sender === 'user') {
+                    msgDiv.className = 'chat-message-user p-2 rounded-lg max-w-xs ml-auto text-right text-gray-200';
+                    msgDiv.textContent = text;
+                } else {
+                    msgDiv.className = 'chat-message-bot p-2 rounded-lg max-w-xs text-white';
+                    msgDiv.innerHTML = `<span class="text-emerald-400 font-bold">Sistem:</span> ${text}`;
+                }
+                
+                chatMessages.appendChild(msgDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            };
+
+            const sendUserMessage = () => {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+
+                addMessage(message, 'user');
+                chatInput.value = '';
+
+                // Bot Yanıtı Simülasyonu
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 1500); // 1.5 saniye gecikme ile yanıtla
+            };
+
+            const getBotResponse = (message) => {
+                const lowerMsg = message.toLowerCase();
+
+                if (lowerMsg.includes('bakiye') || lowerMsg.includes('kredi') || lowerMsg.includes('para')) {
+                    return `Mevcut Bakiye Protokolünüz: $${balance.toLocaleString('tr-TR')}. Bakiye yükleme işlemleri için GIZLI-TRANSFER protokolünü kullanınız.`;
+                } else if (lowerMsg.includes('sepet') || lowerMsg.includes('ürün')) {
+                    return `Sepetinizde ${cartItems.length} adet veri protokolü bulunmaktadır. Sepeti kontrol etmek için sağ üstteki butona tıklayınız.`;
+                } else if (lowerMsg.includes('teşekkür') || lowerMsg.includes('sağ ol')) {
+                    return 'Rica ederim. Siber operasyonlarınızda başarılar dilerim.';
+                } else if (lowerMsg.includes('hata') || lowerMsg.includes('sorun') || lowerMsg.includes('yardım')) {
+                    return 'Lütfen sorununuzu detaylı bir protokol formatında açıklayın. İletiniz 60 saniye içinde incelenmeye alınacaktır.';
+                } else if (lowerMsg.includes('anahtar') || lowerMsg.includes('key')) {
+                    return 'Erişim anahtarları kişiseldir ve yalnızca yetkili kullanıcılara tahsis edilmiştir. Lütfen bu bilgiyi siber alanda paylaşmayın.';
+                } else {
+                    return 'Anlaşıldı. İsteğiniz Siber Takım Operatörü 47A\'ya iletiliyor. Lütfen kısa süre bekleyiniz.';
+                }
+            };
+            
+            // --- Event Listenerlar ---
+
+            // Sepet Event Listenerları
+            cartButton.addEventListener('click', () => toggleCart(true));
+            closeCartButton.addEventListener('click', () => toggleCart(false));
+            cartOverlay.addEventListener('click', () => toggleCart(false));
+            checkoutButton.addEventListener('click', handleCheckout);
+
+            // Canlı Destek Event Listenerları
+            chatToggleButton.addEventListener('click', () => toggleChat(!isChatOpen));
+            closeChatButton.addEventListener('click', () => toggleChat(false));
+            sendChatButton.addEventListener('click', sendUserMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendUserMessage();
+                }
+            });
+
+            // İletişim Formu Simülasyonu
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                if (subject.length < 5 || message.length < 10) {
+                    showMessage("Protokol çok kısa. Lütfen daha detaylı bilgi girin.", true);
+                    return;
+                }
+
+                // Formu sıfırla
+                contactForm.reset();
+                showMessage(`Protokol başarıyla alındı: "${subject}". Yanıt 72 saat içinde güvenli mail adresinize gönderilecektir.`, false);
+            });
+
+
+            // Sekansı başlat
+            startScanSequence();
+        });
+    </script>
+</body>
+</html>
